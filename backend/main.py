@@ -1,12 +1,29 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["GET", "POST"],
+)
+
 profile = {
-    "heroTitle": "关于我",
-    "heroSubtitle": "项目，创意，灵感，心得，我的作品",
+  "heroTitle": "猪头肉俱乐部",
+  "heroSubtitle": "项目，创意，灵感，心得，我的作品",
+  "featuredWork": {
+    "kicker": "作品",
+    "title": "实验室",
+    "copy": "拼音和情绪，挖掘中文里的细节",
+    "linkLabel": "打开作品",
+  },
+  "identity": {
+    "motto": "聚首猪头肉，吃成福相人。",
+    "learning": "零到猪头肉",
+  },
 }
 
 class AnalyzeRequest(BaseModel):
